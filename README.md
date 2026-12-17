@@ -10,7 +10,9 @@ A static website. All orders go through WhatsApp (+91 95300 53551). There is no 
 | `products/*.html` | One small page per product. Keeps your old Shopify product links working and gives each product its own WhatsApp/Instagram link preview |
 | `og/` | The preview images shown when a link is shared on WhatsApp, Instagram or Facebook |
 | `404.html` | Sends old Shopify links (`/collections/...`, `/pages/about-us`, `/policies/...`) to the matching new page |
-| `robots.txt`, `sitemap.xml`, `favicon.svg` | Search engines and browser tab icon |
+| `logo.png`, `logo-light.png` | Your logo (the light version is for dark backgrounds) |
+| `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Browser tab and phone home-screen icons |
+| `robots.txt`, `sitemap.xml` | Search engines |
 
 To preview it on your computer, run `python3 -m http.server 8000` in this folder and open http://localhost:8000
 
@@ -64,4 +66,4 @@ If you add or rename a product, also add its photos to `img/` as `name-1.webp`, 
 and ask for the product link pages and preview images to be regenerated.
 
 ## Before launch
-- The policy pages are **draft summaries** with a "Draft" notice on them. Confirm the wording, then remove the notice (search `class="notice"` in `index.html`).
+- Shipping and returns policies reflect your terms (3–10 day delivery, 3-day returns with unboxing video). Privacy and Terms are still **draft summaries** with a "Draft" notice; confirm them, then remove the notice.

@@ -7,7 +7,9 @@
 <meta name="claude:search" content="An online store for handcrafted textured canvas wall art made in Jaipur. Visitors browse eleven raised, hand-sculpted canvases and pairs, filter by size and type, preview a piece above a sofa, bed or console at true scale, add to cart and check out over WhatsApp. Warm limewash and espresso tones with arched windows, like a boutique gallery storefront.">
 <meta name="description" content="Hand-sculpted textured canvas art, made in Jaipur. Raised, layered wall art in earthy, gold and indigo tones. Ready to hang, free shipping across India.">
 <link rel="canonical" href="https://jharokhadreams.com/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Jharokha Dreams">
 <meta property="og:title" content="Jharokha Dreams | Hand-sculpted texture art from Jaipur">
 <meta property="og:description" content="Raised, layered canvases in earth, gold and indigo. Ready to hang, free shipping across India.">
@@ -50,9 +52,11 @@ button,input,select{font:inherit;color:inherit}
 header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:24px;height:74px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.logo svg{width:30px;height:38px;color:var(--ink)}
-.logo b{font:italic 600 27px/1 var(--serif);letter-spacing:-.01em}
-.logo small{display:block;font-size:11px;letter-spacing:.32em;color:var(--mute);margin-top:3px;padding-left:2px}
+.logo img{height:50px;width:auto}
+.lg-d{display:none}
+:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:block}}
+@media(max-width:520px){.logo img{height:42px}}
 nav.main{display:flex;gap:26px}
 nav.main a{text-decoration:none;font-size:15px;padding:8px 0;border-bottom:1px solid transparent}
 nav.main a:hover,nav.main a[aria-current]{border-color:currentColor}
@@ -105,7 +109,7 @@ nav.main a:hover,nav.main a[aria-current]{border-color:currentColor}
 .usp .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:28px}
 .usp div{display:flex;gap:14px;align-items:flex-start;font-size:14px;color:var(--mute)}
 .usp b{display:block;color:var(--ink);font-weight:500;font-size:15px}
-.usp svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--acc);stroke-width:1.4}
+.usp svg{flex:none;width:30px;height:30px;stroke-linejoin:round;fill:none;stroke:var(--acc);stroke-width:1.4}
 @media(max-width:900px){.usp .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* section head */
 .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
@@ -187,9 +191,8 @@ footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:32px;pad
 footer h4{color:var(--deepink);font:500 20px var(--serif);margin:0 0 14px}
 footer a{display:block;text-decoration:none;padding:5px 0}
 footer a:hover{color:var(--deepink)}
-footer .logo{color:var(--deepink);margin-bottom:16px}
-footer .logo svg{color:var(--deepink)}
-footer .logo small{color:var(--deepmute)}
+footer .logo{margin-bottom:16px;display:inline-block}
+footer .logo img{height:60px}
 .legal{border-top:1px solid rgba(243,235,225,.14);padding-block:20px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 @media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){footer .wrap{grid-template-columns:1fr}}
@@ -265,10 +268,7 @@ body.pdp-on .wa-f{bottom:92px}
 <header class="top">
  <div class="wrap bar">
   <button class="ib" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-  <a class="logo" href="#" aria-label="Jharokha Dreams home">
-   <svg viewBox="0 0 30 38" aria-hidden="true"><path d="M2 37V17C2 9 8 4 15 1c7 3 13 8 13 16v20" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 37V19c0-5 3.5-8.5 8-10.5 4.5 2 8 5.5 8 10.5v18" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M15 8.5V37M7 26h16" stroke="currentColor" stroke-width=".9"/><path d="M0 37h30" stroke="currentColor" stroke-width="1.6"/></svg>
-   <span><b>Jharokha</b><small>DREAMS</small></span>
-  </a>
+  <a class="logo" href="#" aria-label="Jharokha Dreams home"><img class="lg-l" src="logo.png" alt="Jharokha Dreams" width="439" height="149"><img class="lg-d" src="logo-light.png" alt="Jharokha Dreams" width="439" height="149"></a>
   <nav class="main" aria-label="Main">
    <a href="#shop">Shop all</a><a href="#pairs">Pairs &amp; sets</a><a href="#statement">Statement pieces</a><a href="#custom">Custom &amp; trade</a><a href="#about">Our story</a>
   </nav>
@@ -284,7 +284,7 @@ body.pdp-on .wa-f{bottom:92px}
 <footer>
  <div class="wrap">
   <div>
-   <a class="logo" href="#"><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M2 37V17C2 9 8 4 15 1c7 3 13 8 13 16v20" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 37V19c0-5 3.5-8.5 8-10.5 4.5 2 8 5.5 8 10.5v18" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M15 8.5V37M7 26h16" stroke="currentColor" stroke-width=".9"/><path d="M0 37h30" stroke="currentColor" stroke-width="1.6"/></svg><span><b>Jharokha</b><small>DREAMS</small></span></a>
+   <a class="logo" href="#" aria-label="Jharokha Dreams home"><img src="logo-light.png" alt="Jharokha Dreams" width="439" height="149"></a>
    <p>Hand-sculpted texture art from Jaipur. A jharokha is the carved window of a Rajasthani haveli; each piece is made to be a window of its own.</p>
   </div>
   <div><h4>Shop</h4><a href="#shop">All artwork</a><a href="#pairs">Pairs &amp; sets</a><a href="#statement">Statement pieces</a><a href="#under-8000">Under ₹8,000</a><a href="#custom">Custom &amp; trade</a></div>
@@ -414,18 +414,18 @@ function card(p){
 const USP=`<section class="usp"><div class="wrap">
  <div>${ico.hand}<span><b>Sculpted by hand</b>Raised texture, never a print</span></div>
  <div>${ico.hang}<span><b>Ready to hang</b>Arrives fitted, nothing to assemble</span></div>
- <div>${ico.truck}<span><b>Free shipping in India</b>Delivered in 3–7 business days</span></div>
- <div>${ico.ret}<span><b>14-day returns</b>On unused pieces in original packing</span></div>
+ <div>${ico.truck}<span><b>Free shipping in India</b>Delivered in 3–10 days</span></div>
+ <div>${ico.chat.replace('0 0 24 24','0 0 24 24')}<span><b>Order on WhatsApp</b>Talk directly to the studio</span></div>
 </div></section>`;
 
 const FAQ=[
  ['Is this a print?','No. Every piece is built up by hand with texture paste, plaster-like relief and hand-applied metallics, so the surface is raised and casts its own shadows. No two pieces are exactly alike.'],
  ['How do I choose the right size?','Aim for art that spans about two-thirds of the furniture below it. Over a 7 ft sofa that means roughly 48 to 56 inches across, which a 36 × 48 piece or a pair of 24 × 36 canvases covers. Use the wall preview on any product page to see the piece at true scale above a sofa, bed or console.'],
  ['Do they come framed?','Most pieces are frameless and gallery-style, with the texture finished around the edges. Celestial Balance and Aureum come framed. The frame is listed on each product page.'],
- ['How long does delivery take?','Orders are processed in 1 to 2 business days (3 to 5 in peak season) and delivered in 3 to 7 business days. Shipping within India is free and you get a tracking link once your order ships.'],
+ ['How long does delivery take?','Delivery takes 3 to 10 days after your order is confirmed. Shipping within India is free, and you get a tracking link once your order ships.'],
  ['Can I get a different size or colour?','Yes, ask us on WhatsApp with your wall size and a photo of the room. We will tell you what is possible and quote before anything is made.'],
  ['How do I hang it?','Pieces arrive ready to hang. Hang so the centre sits about 57 to 60 inches from the floor, or 8 to 10 inches above the top of a sofa or console.'],
- ['What is your return policy?','You can return a piece within 14 days of delivery if it is unused and in its original packaging. Custom and personalised pieces cannot be returned. See the full refund policy for details.'],
+ ['What is your return policy?','You can return a piece within 3 days of receiving it if you recorded a video while opening the parcel, the painting is not damaged, and you send it back in its original packaging. Custom pieces cannot be returned. Please record that unboxing video for every order. See the full returns policy for details.'],
  ['How do I care for textured art?','Dust gently with a soft dry brush. Avoid water, cleaning sprays and long hours of direct sunlight.']
 ];
 const faqHtml=a=>a.map(([q,x])=>`<details><summary>${q}</summary><div class="a">${x}</div></details>`).join('');
@@ -476,8 +476,8 @@ ${USP}
  <div class="steps">
   <div><b>Choose your piece</b><p>Pick a design and size, or ask us for a custom one.</p></div>
   <div><b>Confirm your order</b><p>Check out on WhatsApp and we confirm your order details with you.</p></div>
-  <div><b>Packed with care</b><p>Processed in 1–2 business days and packed for transit.</p></div>
-  <div><b>Delivered free</b><p>Arrives in 3–7 business days with tracking, ready to hang.</p></div>
+  <div><b>Packed with care</b><p>Each piece is wrapped and packed securely for transit.</p></div>
+  <div><b>Delivered free</b><p>Arrives 3–10 days after confirmation, with tracking, ready to hang.</p></div>
  </div>
 </div></section>
 <section class="band"><div class="wrap panels">
@@ -529,8 +529,8 @@ function product(p){
    <div class="opt"><b>Size${p.pair?' (per canvas)':''}</b><div class="chips" id="vs">${p.v.map((v,i)=>`<button class="chip" aria-pressed="${!i}" data-i="${i}">${esc(v[0].replace(' each',''))}</button>`).join('')}</div></div>
    <div class="buy" id="buy"><button class="btn block" id="add">Add to cart</button><a class="btn wa block" id="wa" href="#">Order on WhatsApp</a></div>
    <div class="ship">
-    <div>${ico.box}<span><b style="font-weight:500">Ships in 1–2 business days.</b> Delivered free in 3–7 business days, with tracking.</span></div>
-    <div>${ico.ret.replace('0 0 32 32','0 0 32 32')}<span>14-day returns on unused pieces in original packing.</span></div>
+    <div>${ico.box}<span><b style="font-weight:500">Free delivery in 3–10 days</b> after your order is confirmed, with tracking.</span></div>
+    <div>${ico.ret.replace('0 0 32 32','0 0 32 32')}<span>3-day returns. Please record a video while opening your parcel; it is required for any return. <a class="link" href="#refund-policy">Policy</a></span></div>
     <div>${ico.chat}<span>Need another size or colour? <a class="link" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi, can '+p.n+' be made in a custom size or colour?')}">Ask the studio</a></span></div>
    </div>
    <details open><summary>About this piece</summary><div class="a">${esc(p.d)}</div></details>
@@ -540,7 +540,7 @@ function product(p){
     ${p.frame?`<dt>Frame</dt><dd>${esc(p.frame)}</dd>`:''}
     ${p.x.map(s=>{const[k,...r]=s.split(': ');return r.length?`<dt>${esc(k)}</dt><dd>${esc(r.join(': '))}</dd>`:`<dt>Finish</dt><dd>${esc(s)}</dd>`}).join('')}
     <dt>Made in</dt><dd>Jaipur, India</dd></dl></div></details>
-   <details><summary>Shipping &amp; returns</summary><div class="a">Free shipping across India. Orders are processed in 1 to 2 business days (3 to 5 in peak season) and delivered in 3 to 7 business days. Returns are accepted within 14 days of delivery for unused pieces in their original packaging; custom pieces cannot be returned. <a class="link" href="#refund-policy">Full refund policy</a></div></details>
+   <details><summary>Shipping &amp; returns</summary><div class="a">Free shipping across India. Delivery takes 3 to 10 days after your order is confirmed. You can return a piece within 3 days of receiving it if you have a video of opening the parcel, the painting is not damaged and it goes back in its original packaging. Custom pieces cannot be returned. <a class="link" href="#refund-policy">Full returns policy</a></div></details>
    <details><summary>Care &amp; hanging</summary><div class="a">Arrives ready to hang. Hang with the centre about 57 to 60 inches from the floor, or 8 to 10 inches above furniture. Dust with a soft dry brush; keep away from water, sprays and long hours of direct sun.</div></details>
    <p class="ai">Room photos are styled visualisations to show scale and setting. Each piece is handmade, so texture and tone vary slightly.</p>
   </div>
@@ -650,15 +650,15 @@ function contact(){
 }
 
 const POL={
- 'shipping-policy':['Shipping policy',`<p>Last updated 18 May 2026.</p><h2>Processing time</h2><p>Orders are typically processed within 1 to 2 business days after payment confirmation. During peak seasons or sales, processing can take 3 to 5 business days.</p><h2>Delivery</h2><p>Standard delivery takes 3 to 7 business days. Shipping within India is free.</p><h2>Tracking</h2><p>Once your order ships you will receive a confirmation with tracking information from our shipping partner.</p><h2>Delivery address</h2><p>Please make sure your address is complete and accurate. We are not responsible for delays or failed deliveries caused by an incorrect or incomplete address. If delivery fails after all attempts, the package returns to us and return shipping may be charged.</p><h2>International orders</h2><p>We ship to most countries. International delivery times and costs vary by destination, and customers are responsible for any customs duties, taxes or fees.</p>`],
- 'refund-policy':['Returns & refunds',`<p>Last updated 18 May 2026.</p><h2>Returns</h2><p>You can cancel an order or return a piece within 14 days of delivery without giving a reason. To be eligible, the piece must be unused and in its original packaging.</p><h2>What cannot be returned</h2><p>Pieces made to your specifications or personalised for you, including custom sizes and colourways.</p><h2>How to return</h2><p>Tell us by WhatsApp or email that you would like to return your order. Return shipping is at your cost and risk, so we recommend an insured, trackable service. We will share the return address when you contact us.</p><h2>Refunds</h2><p>We refund within 14 days of receiving the returned piece, using your original payment method, at no extra fee.</p>`],
+ 'shipping-policy':['Shipping policy',`<p>Last updated 17 December 2026.</p><h2>Delivery time</h2><p>Orders are delivered within 3 to 10 days of order confirmation. Shipping within India is free.</p><h2>Tracking</h2><p>Once your order ships you will receive tracking information from our shipping partner.</p><h2>Delivery address</h2><p>Please make sure your address is complete and accurate. We are not responsible for delays or failed deliveries caused by an incorrect or incomplete address. If delivery fails after all attempts, the package returns to us and return shipping may be charged.</p><h2>International orders</h2><p>We ship to most countries. International delivery times and costs vary by destination, and customers are responsible for any customs duties, taxes or fees.</p>`,1],
+ 'refund-policy':['Returns & refunds',`<p>Last updated 17 December 2026.</p><h2>Return window</h2><p>You can request a return within 3 days of receiving your order.</p><h2>Conditions</h2><p>A return is accepted only if all of the following apply:</p><ul><li>You recorded a video while opening the parcel, showing it from sealed to fully unwrapped.</li><li>The painting is not damaged.</li><li>The painting is sent back in its original packaging.</li></ul><p>Please record an unboxing video for every order. Without it we cannot accept a return.</p><h2>What cannot be returned</h2><p>Pieces made to your specifications or personalised for you, including custom sizes and colourways.</p><h2>How to request a return</h2><p>Message us on WhatsApp or by email within 3 days of delivery with your name, order details and the unboxing video. We will confirm and share the return address.</p><h2>Return shipping</h2><p>Return shipping is at your cost and risk, so we recommend an insured, trackable service.</p><h2>Refunds</h2><p>We refund within 14 days of receiving and checking the returned piece, using your original payment method.</p><h2>Received a damaged painting?</h2><p>Contact us within 3 days of delivery with your unboxing video.</p>`,1],
  'privacy-policy':['Privacy policy',`<p>We collect the details you give us when you order or contact us, such as your name, phone number, email and delivery address, and use them only to process your order, deliver it and answer your questions. Payment details are handled by our payment provider. We do not sell your personal information. To ask what we hold about you, or to have it deleted, contact us on WhatsApp or by email.</p>`],
  'terms-of-service':['Terms of service',`<p>By using this website you agree to these terms. All artwork, photographs and text on this site belong to Jharokha Dreams and may not be copied or reproduced without permission. Prices are in Indian rupees and include taxes. Because each piece is handmade, colours and texture may vary slightly from the images shown. These terms are governed by the laws of India.</p>`]
 };
 function policy(k){
- const [t,b]=POL[k];
+ const [t,b,ok]=POL[k];
  app.innerHTML=`<section class="pagehead"><div class="wrap"><div class="crumb"><a href="#">Home</a> / ${t}</div><h1>${t}</h1></div></section>
- <section class="band"><div class="wrap prose"><div class="notice">Draft summary for review. Confirm this matches your store's legal policy before publishing.</div>${b}<p>Questions? WhatsApp +91 95300 53551 or email akshatsekh@gmail.com.</p></div></section>`;
+ <section class="band"><div class="wrap prose">${ok?'':'<div class="notice">Draft summary for review. Confirm this matches your store\'s legal policy before publishing.</div>'}${b}<p>Questions? WhatsApp +91 95300 53551 or email akshatsekh@gmail.com.</p></div></section>`;
 }
 
 /* cart */
@@ -672,7 +672,7 @@ function renderCart(){
  $('#cartBody').innerHTML=cart.map((i,k)=>{const p=PH[i.h],v=p.v[i.v];return `<div class="ci"><img src="${src(p,0,1)}" alt=""><div><h4>${esc(p.n)}</h4><div class="muted" style="font-size:14px">${esc(v[0])}${p.pair?' · set of 2':''}</div>
   <div class="row"><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Decrease">−</button><span>${i.q}</span><button data-k="${k}" data-d="1" aria-label="Increase">+</button></div><span class="price">${inr(v[3]*i.q)}</span></div>
   <button class="rm" data-r="${k}">Remove</button></div></div>`}).join('');
- $('#cartFoot').innerHTML=`<div class="sum"><span>Subtotal</span><b class="price">${inr(tot)}</b></div><div class="muted" style="font-size:14px;margin-bottom:14px">Free shipping in India. Taxes included.</div>
+ $('#cartFoot').innerHTML=`<div class="sum"><span>Subtotal</span><b class="price">${inr(tot)}</b></div><div class="muted" style="font-size:14px;margin-bottom:14px">Free shipping in India. Taxes included. Delivery in 3–10 days after confirmation. Please record a video when you open your parcel; it is needed for any return.</div>
   <a class="btn wa block" id="co" href="#">Checkout on WhatsApp</a><p class="muted" style="font-size:13px;margin:10px 0 0;text-align:center">Your order is sent to our studio on WhatsApp for confirmation.</p>`;
  const lines=cart.map(i=>{const p=PH[i.h],v=p.v[i.v];return `• ${p.n} (${v[0]}) x${i.q} - ${inr(v[3]*i.q)}\n  ${SITE}${p.h}`}).join('\n');
  $('#co').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Hi Jharokha Dreams, I'd like to place an order:\n${lines}\nTotal: ${inr(tot)}\n\nName:\nDelivery address:\nPIN code:`)}`;
