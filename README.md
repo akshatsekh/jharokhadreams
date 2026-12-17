@@ -10,7 +10,6 @@ A static website. All orders go through WhatsApp (+91 95300 53551). There is no 
 | `products/*.html` | One small page per product. Keeps your old Shopify product links working and gives each product its own WhatsApp/Instagram link preview |
 | `og/` | The preview images shown when a link is shared on WhatsApp, Instagram or Facebook |
 | `404.html` | Sends old Shopify links (`/collections/...`, `/pages/about-us`, `/policies/...`) to the matching new page |
-| `CNAME` | Tells GitHub Pages your domain (`jharokhadreams.com`) |
 | `robots.txt`, `sitemap.xml`, `favicon.svg` | Search engines and browser tab icon |
 
 To preview it on your computer, run `python3 -m http.server 8000` in this folder and open http://localhost:8000
@@ -28,7 +27,7 @@ To preview it on your computer, run `python3 -m http.server 8000` in this folder
 1. Create a free account at github.com and a new **public** repository called `jharokhadreams`.
 2. Upload every file and folder from this folder (Add file → Upload files → drag everything in → Commit).
 3. Go to Settings → Pages. Under Source, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-4. On the same page, enter `jharokhadreams.com` under Custom domain.
+4. Check the site at `https://<your-username>.github.io/jharokhadreams/`. Old-link redirects and product preview links only work once the real domain is connected.
 5. At your domain registrar, open the DNS settings and **delete the old Shopify records** (the A record `23.227.38.65` and the `www` CNAME `shops.myshopify.com`). Then add:
 
    | Type | Name | Value |
@@ -39,7 +38,8 @@ To preview it on your computer, run `python3 -m http.server 8000` in this folder
    | A | @ | 185.199.111.153 |
    | CNAME | www | `<your-github-username>.github.io` |
 
-6. Wait up to 24 hours (usually under an hour). Then go back to Settings → Pages and tick **Enforce HTTPS**.
+6. Back in Settings → Pages, enter `jharokhadreams.com` under Custom domain and click Save (GitHub adds a `CNAME` file for you).
+7. Wait up to 24 hours (usually under an hour) for the green tick, then tick **Enforce HTTPS**.
 
 Updating later: edit or replace files on GitHub, and the site updates in about a minute.
 
