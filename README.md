@@ -60,39 +60,11 @@ Updating later: upload the folder again.
 ---
 
 ## Editing products
-Products, sizes and prices live in **`products.json`**. The website and the payment server both read this one file, so a price change there applies everywhere.
-Each size is written as `["24 × 36 in", width, height, price]`, with an optional 5th number for the crossed-out "was" price.
-After adding or renaming a product, run `python3 tools/build_pages.py` (or ask Claude) to regenerate the product link pages and share images.
-
-## Online payments (Razorpay)
-Online checkout is built in but **switched off** until the steps below are done. While it's off, the cart offers WhatsApp ordering only.
-
-How it works: the cart collects delivery details, and the **Cloudflare Worker** in `worker/checkout-worker.js` works out the total from `products.json` and creates the Razorpay order. Razorpay's window then takes the payment, and the Worker checks the payment signature. Your Razorpay Key Secret only ever lives inside Cloudflare.
-
-### 1. Razorpay settings (dashboard.razorpay.com)
-- **Account & Settings → Payment capture:** set to **Automatic**, so payments don't need approving by hand.
-- **Account & Settings → Website and app details:** make sure `https://jharokhadreams.com` is listed.
-- **Account & Settings → API Keys:** generate **Test** keys first. You'll need the Key ID and Key Secret in step 2. Don't paste them into chat or GitHub.
-
-### 2. Create the Worker (free)
-1. Sign up at dash.cloudflare.com (the free plan is enough).
-2. **Workers & Pages → Create → Create Worker.** Name it `jharokha-checkout`, then click **Deploy**.
-3. Click **Edit code**, delete everything, paste the whole of `worker/checkout-worker.js`, and click **Deploy**.
-4. **Settings → Variables and Secrets → Add:**
-   - `RZP_KEY_ID`: type **Text**, value your Key ID (`rzp_test_…`)
-   - `RZP_KEY_SECRET`: type **Secret**, value your Key Secret
-   
-   Then click **Deploy**.
-5. Copy the Worker's address, for example `https://jharokha-checkout.yourname.workers.dev`.
-
-### 3. Switch it on
-In `index.html`, set `const API='';` to your Worker address, for example `const API='https://jharokha-checkout.yourname.workers.dev';`. Or send the address to Claude.
-
-### 4. Test, then go live
-- With **test** keys, place an order on the site using Razorpay's test card or UPI details (listed on Razorpay's "Test Card Details" docs page). Check it appears under **Transactions → Payments** in Test mode, with the customer's address in its notes.
-- Then generate **Live** keys and replace `RZP_KEY_ID` and `RZP_KEY_SECRET` in the Worker settings. Nothing changes on the website.
-
-Every paid order shows in Razorpay under **Payments** (and Orders), with the name, phone, email, address, PIN and items in the notes. Razorpay also emails you each payment.
+Products are in the `P` list near the top of the `<script>` in `index.html`. Each size is written as
+`['24 × 36 in', width, height, price]`, with an optional 5th number for the crossed-out "was" price.
+If you add or rename a product, also add its photos to `img/` as `name-1.webp`, `name-1-s.webp` and so on,
+and ask for the product link pages and preview images to be regenerated.
 
 ## Before launch
-- Shipping and returns policies reflect your terms (3–10 day delivery, 3-day returns with unboxing video). Privacy and Terms are still **draft summaries** with a "Draft" notice; confirm them, then remove the notice.
+- Policies reflect your terms: 7–14 day delivery (handmade to order), cancellation within 24 hours of ordering with a full refund, no returns except damage in delivery (report within 3 days with an unboxing video that shows the shipping label). Privacy and Terms are short summaries; have them reviewed if you add online payments.
+- You have promised to message every customer on WhatsApp with tracking when their painting ships.
