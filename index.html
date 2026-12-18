@@ -589,7 +589,7 @@ function viz(el,p,pick){
   const v=prod.v[vi],[,fw,fh]=FURN[fk],W=170,H=118,fl=106,cx=W/2;
   const cnt=prod.pair?2:1,gap=3,tw=v[1]*cnt+gap*(cnt-1),top=fl-fh-9-v[2];
   let art='';for(let i=0;i<cnt;i++){const x=cx-tw/2+i*(v[1]+gap);
-   art+=`<rect x="${x+1}" y="${top+1.4}" width="${v[1]}" height="${v[2]}" fill="rgba(0,0,0,.18)"/><image href="${src(prod,0,1)}" x="${x}" y="${top}" width="${v[1]}" height="${v[2]}" preserveAspectRatio="xMidYMid slice"/><rect x="${x}" y="${top}" width="${v[1]}" height="${v[2]}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".3"/>`;}
+   art+=`<rect x="${x+1}" y="${top+1.4}" width="${v[1]}" height="${v[2]}" fill="rgba(0,0,0,.18)"/><image href="img/${prod.img}-art-${prod.pair?i+1:1}.webp" x="${x}" y="${top}" width="${v[1]}" height="${v[2]}" preserveAspectRatio="none"/><rect x="${x}" y="${top}" width="${v[1]}" height="${v[2]}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".3"/>`;}
   const fy=fl-fh,fx=cx-fw/2;let f='';
   if(fk==='sofa')f=`<rect x="${fx}" y="${fy}" width="${fw}" height="${fh-6}" rx="4" fill="#cdbfae"/><rect x="${fx+6}" y="${fy+12}" width="${fw-12}" height="${fh-18}" rx="2" fill="#bba996"/><rect x="${fx+4}" y="${fl-6}" width="2" height="6" fill="#5a4636"/><rect x="${fx+fw-6}" y="${fl-6}" width="2" height="6" fill="#5a4636"/>`;
   if(fk==='bed')f=`<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="3" fill="#8a6a50"/><rect x="${fx-4}" y="${fl-22}" width="${fw+8}" height="22" rx="2" fill="#e9e1d6"/><rect x="${fx+6}" y="${fl-28}" width="22" height="8" rx="3" fill="#d6c7b4"/><rect x="${fx+fw-28}" y="${fl-28}" width="22" height="8" rx="3" fill="#d6c7b4"/>`;
