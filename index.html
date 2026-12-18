@@ -33,7 +33,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0 0 .4em;letter-spacing:-.01em}
 h1{font-size:clamp(38px,5.2vw,64px)}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:clamp(22px,2vw,26px)}
 p{margin:0 0 1em}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:var(--g)}
 .band{padding-block:clamp(48px,7vw,104px)}
@@ -90,6 +90,10 @@ nav.main a:hover,nav.main a[aria-current]{border-color:currentColor}
 .rm{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:8px 0}
 .sum{display:flex;justify-content:space-between;font-size:18px;margin-bottom:6px}
 .empty{padding:40px 0;text-align:center}
+.fl{display:block;font-size:14px;color:var(--mute);margin:12px 0 5px}
+.fi{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;resize:vertical}
+.fi:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+button.btn:disabled{opacity:.6;cursor:wait;transform:none}
 /* hero */
 .hero{background:var(--deep);color:var(--deepink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,72px)}
@@ -324,64 +328,9 @@ body.pdp-on .wa-f{bottom:92px}
 <script>
 {
 const WA='919530053551',SITE='https://jharokhadreams.com/products/';
-const P=[
- {h:'golden-dune',n:'Golden Dune',img:'golden-dune',ord:[1,3,2,4,5],tone:'Earth & gold',pair:0,frame:'Frameless, gallery-style',
-  v:[['24 × 36 in',24,36,12999],['36 × 48 in',36,48,17999]],
-  hook:'Ochre, sand and hand-woven rope, layered like a desert ridge at dusk.',
-  d:'A warm mustard field gives way to bands of woven rope and a soft ivory plain, with two rope rings for sun and moon. The texture is built up by hand, so the surface has real depth and catches side light. Its vertical shape adds height above a bed, console or sofa.',
-  x:['Woven rope detailing','Tones: ochre, sand, ivory, natural jute']},
- {h:'indigo-terrain',n:'Indigo Terrain',img:'indigo-terrain',ord:[6,2,1,3,4,5],tone:'Indigo',pair:0,frame:'Frameless, gallery-style',
-  v:[['24 × 36 in',24,36,11999],['36 × 48 in',36,48,14999]],
-  hook:'Deep indigo rivers cut through a carved ivory surface.',
-  d:'Ridged ivory texture is split by flowing channels of deep indigo, each edge raised by hand so the piece reads like a relief map. It holds its own in a calm white room and gives a neutral bedroom or office one confident colour. Custom sizes on request.',
-  x:['Tones: indigo, ivory','Custom sizes on request']},
- {h:'aurum-ridge',n:'Aurum Ridge',img:'aurum-ridge',ord:[1,5,2,3,4,6],tone:'Earth & gold',pair:0,frame:'Frameless, gallery-style',
-  v:[['30 × 30 in',30,30,8999]],
-  hook:'Folded ridges in ivory and charcoal, edged with metallic gold.',
-  d:'Each fold is sculpted by hand, so the piece shifts through the day as light moves across it. Ivory, champagne, warm grey and a band of gold keep it neutral enough for a living room and bold enough for an office or hotel suite.',
-  x:['Metallic gold detailing','Tones: ivory, champagne, warm grey, charcoal, gold']},
- {h:'earth-gold-textured-art-pair',n:'Earth & Gold Pair',img:'earth-gold',ord:[1,4,2,3,5],tone:'Earth & gold',pair:1,frame:'Frameless',
-  v:[['18 × 24 in each',18,24,9999,14999]],
-  hook:'Copper and ivory forms on chocolate brown, set with sculpted gold.',
-  d:'Two vertical canvases, each with an organic copper form on a layered chocolate-brown ground. Fine radial texture fans out from an ivory centre, and small raised gold accents catch the light. Made to hang side by side.',
-  x:['Raised sculptural gold accents','Tones: chocolate brown, copper, ivory, gold']},
- {h:'blush-botanica',n:'Blush Botanica',img:'blush-botanica',ord:[1,2,3,4,5,6],tone:'Blush & sage',pair:0,frame:'Frameless, gallery-style',
-  v:[['36 × 48 in',36,48,15999]],
-  hook:'Soft blush, sage and terracotta botanicals in raised relief.',
-  d:'An oversized canvas of abstract leaves and pebble forms, each shape built up and finished by hand on a textured cream ground. At 36 × 48 inches it fills the wall above a king bed or a large sofa on its own.',
-  x:['Botanical abstract composition','Tones: cream, blush, sage, terracotta']},
- {h:'obsidian-luxe-sculptural-textured-wall-art',n:'Obsidian Luxe',img:'obsidian-luxe',ord:[3,2,1,4,5,6,7],tone:'Stone & grey',pair:0,frame:'Frameless, gallery-style',
-  v:[['36 × 36 in',36,36,13999]],
-  hook:'Matte grey stone with sculpted gold ribbons.',
-  d:'A layered grey surface flecked with gold leaf, crossed by two raised, gold-finished forms. Restrained and architectural, it suits an office cabin, a dark-toned living room or a hotel lounge.',
-  x:['Raised dimensional elements','Tones: matte grey, gold']},
- {h:'celestial-balance-pair',n:'Celestial Balance Pair',img:'celestial-balance',ord:[2,6,1,3,4,5],tone:'Indigo',pair:1,frame:'Framed (light frame)',
-  v:[['18 × 24 in each',18,24,8999]],
-  hook:'Rope arches and indigo half-moons, framed as a pair.',
-  d:'Stacked geometric forms in sand, stone and indigo sit above hand-woven rope arches. Each canvas comes framed and ready to hang, and together they read as one balanced composition in a Japandi or earthy modern room.',
-  x:['Woven rope detailing','Tones: sand, stone, indigo']},
- {h:'earth-veins-pair',n:'Earth Veins Pair',img:'earth-veins',ord:[2,4,1,3,5,6],tone:'Earth & gold',pair:1,frame:'Frameless, gallery-wrapped',
-  v:[['18 × 18 in each',18,18,7999]],
-  hook:'Mocha and charcoal split by raised ivory veins, mirrored across two canvases.',
-  d:'Layered earthy textures with raised ivory pathways and fine hand-applied dot work. The two compositions mirror each other, so they read as one piece above a sofa, headboard or console.',
-  x:['Mirrored composition','Tones: mocha, charcoal, ivory, indigo']},
- {h:'maison-forme-luxury-handcrafted-textured-wall-art-set-modern-geometric-canvas-pair',n:'Maison Forme Pair',img:'maison-forme',ord:[1,3,2,4,5,6,7,8],tone:'Stone & grey',pair:1,frame:'',
-  v:[['18 × 18 in each',18,18,7999]],
-  hook:'Raised geometric forms in sand and stone, touched with gold foil.',
-  d:'Architectural shapes are sculpted in relief on a neutral textured ground, then picked out with hand-applied gold foil. Quiet from across the room and rich up close, it suits beige and neutral schemes.',
-  x:['Hand-finished gold foil accents','Tones: sand, stone, gold']},
- {h:'contoured-landscape',n:'Contoured Landscape',img:'contoured-landscape',ord:[1,7,2,3,4,5,6,8,9],tone:'Earth & gold',pair:0,frame:'Frameless, gallery-wrapped',
-  v:[['18 × 24 in',18,24,5499],['24 × 36 in',24,36,7499]],
-  hook:'A gold-leaf sun rising over sculpted earth.',
-  d:'Built up by hand with modelling paste, the raised ridges sweep from blush to deep brown beneath a textured gold centre. Gallery-wrapped with the texture carried around the edges, so it hangs clean without a frame.',
-  x:['Modelling paste on cotton canvas, fade-resistant acrylics','Tones: blush, brown, ivory, gold']},
- {h:'aureum-contemporary-textured-art-pair',n:'Aureum Pair',img:'aureum',ord:[1,3,2],tone:'Blush & sage',pair:1,frame:'Framed',
-  v:[['12 × 12 in each',12,12,4999],['18 × 18 in each',18,18,5999]],
-  hook:'Molten gold texture set with raised blush spheres.',
-  d:'A richly textured antique-gold surface carries a grid of smooth blush-pink spheres. Presented as a framed pair, it suits entryways, dressing areas and smaller walls.',
-  x:['Raised blush sculptural elements','Tones: antique gold, bronze, blush']}
-];
-const PH=Object.fromEntries(P.map(p=>[p.h,p]));
+/* Online payment: set API to your Cloudflare Worker URL to switch on Razorpay checkout. Empty = WhatsApp ordering only. */
+const API='';
+let P=[],PH={}; /* products load from products.json (also read by the checkout server) */
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const inr=n=>'₹'+n.toLocaleString('en-IN');
@@ -654,7 +603,7 @@ function contact(){
 const POL={
  'shipping-policy':['Shipping policy',`<p>Last updated 17 December 2026.</p><h2>Delivery time</h2><p>Orders are delivered within 3 to 10 days of order confirmation. Shipping within India is free.</p><h2>Tracking</h2><p>Once your order ships you will receive tracking information from our shipping partner.</p><h2>Delivery address</h2><p>Please make sure your address is complete and accurate. We are not responsible for delays or failed deliveries caused by an incorrect or incomplete address. If delivery fails after all attempts, the package returns to us and return shipping may be charged.</p><h2>International orders</h2><p>We ship to most countries. International delivery times and costs vary by destination, and customers are responsible for any customs duties, taxes or fees.</p>`,1],
  'refund-policy':['Returns & refunds',`<p>Last updated 17 December 2026.</p><h2>Made to order, so no returns</h2><p>Every painting is handmade to order for you. For that reason we cannot accept returns or exchanges for any reason other than damage during delivery. Refunds are given only for a cancellation within 24 hours or a painting that arrives damaged.</p><h2>Cancelling an order</h2><p>You can cancel within 24 hours of placing your order by messaging us on WhatsApp or by email. If you have already paid, we refund the full amount to your original payment method. After 24 hours, orders cannot be cancelled.</p><h2>If your painting arrives damaged</h2><p>Please record a video while opening every parcel, showing it from the start while still sealed until the painting is fully unwrapped.</p><p>If your painting arrives damaged, tell us on WhatsApp or by email within 3 days of delivery and send your unboxing video. You can choose a replacement or a full refund, and we pay the return shipping.</p><ul><li>Send the painting back to us in the packaging it arrived in. We will share the return address and shipping details.</li><li>Once we receive it, we send your replacement or issue your refund, whichever you chose. Refunds go to your original payment method within 14 days of us receiving the piece.</li></ul><p>Damage claims without a video, or for parcels that were already opened before recording began, cannot be accepted.</p>`,1],
- 'privacy-policy':['Privacy policy',`<p>We collect the details you give us when you order or contact us, such as your name, phone number, email and delivery address, and use them only to process your order, deliver it and answer your questions. Payment details are handled by our payment provider. We do not sell your personal information. To ask what we hold about you, or to have it deleted, contact us on WhatsApp or by email.</p>`],
+ 'privacy-policy':['Privacy policy',`<p>We collect the details you give us when you order or contact us, such as your name, phone number, email and delivery address, and use them only to process your order, deliver it and answer your questions. Online payments are processed securely by Razorpay; we never see or store your card or bank details. We do not sell your personal information. To ask what we hold about you, or to have it deleted, contact us on WhatsApp or by email.</p>`],
  'terms-of-service':['Terms of service',`<p>By using this website you agree to these terms. All artwork, photographs and text on this site belong to Jharokha Dreams and may not be copied or reproduced without permission. Prices are in Indian rupees and include taxes. Because each piece is handmade, colours and texture may vary slightly from the images shown. These terms are governed by the laws of India.</p>`]
 };
 function policy(k){
@@ -664,10 +613,12 @@ function policy(k){
 }
 
 /* cart */
-let cart=[];try{cart=JSON.parse(localStorage.getItem('jd-cart')||'[]').filter(i=>PH[i.h]&&PH[i.h].v[i.v])}catch(e){}
+let cart=[],view='cart',done=null;
+const loadCart=()=>{try{cart=JSON.parse(localStorage.getItem('jd-cart')||'[]').filter(i=>PH[i.h]&&PH[i.h].v[i.v])}catch(e){cart=[]}};
 const save=()=>{try{localStorage.setItem('jd-cart',JSON.stringify(cart))}catch(e){}};
-function add(h,v){const it=cart.find(i=>i.h===h&&i.v===v);it?it.q++:cart.push({h,v,q:1});save();renderCart();open('#cart');}
+function add(h,v){view='cart';const it=cart.find(i=>i.h===h&&i.v===v);it?it.q++:cart.push({h,v,q:1});save();renderCart();open('#cart');}
 function renderCart(){
+ if(view==='done')return doneView();
  const n=cart.reduce((s,i)=>s+i.q,0),tot=cart.reduce((s,i)=>s+i.q*PH[i.h].v[i.v][3],0);
  $('#cartN').textContent=n||'';
  if(!n){$('#cartBody').innerHTML=`<div class="empty"><p class="muted">Your cart is empty.</p><a class="btn" href="#shop">Shop the collection</a></div>`;$('#cartFoot').innerHTML='';return}
@@ -675,9 +626,67 @@ function renderCart(){
   <div class="row"><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Decrease">−</button><span>${i.q}</span><button data-k="${k}" data-d="1" aria-label="Increase">+</button></div><span class="price">${inr(v[3]*i.q)}</span></div>
   <button class="rm" data-r="${k}">Remove</button></div></div>`}).join('');
  $('#cartFoot').innerHTML=`<div class="sum"><span>Subtotal</span><b class="price">${inr(tot)}</b></div><div class="muted" style="font-size:14px;margin-bottom:14px">Free shipping in India. Taxes included. Delivery in 3–10 days after confirmation. Each painting is made to order: cancel within 24 hours, and after that returns are only accepted for damage in delivery. Please record a video when you open your parcel.</div>
-  <a class="btn wa block" id="co" href="#">Checkout on WhatsApp</a><p class="muted" style="font-size:13px;margin:10px 0 0;text-align:center">Your order is sent to our studio on WhatsApp for confirmation.</p>`;
+  ${API?`<button class="btn block" id="toPay">Checkout</button><p class="muted" style="font-size:13px;margin:10px 0 0;text-align:center">Pay securely by UPI, card or netbanking via Razorpay, or <a class="link" id="co" href="#">order on WhatsApp</a>.</p>`
+  :`<a class="btn wa block" id="co" href="#">Checkout on WhatsApp</a><p class="muted" style="font-size:13px;margin:10px 0 0;text-align:center">Your order is sent to our studio on WhatsApp for confirmation.</p>`}`;
  const lines=cart.map(i=>{const p=PH[i.h],v=p.v[i.v];return `• ${p.n} (${v[0]}) x${i.q} - ${inr(v[3]*i.q)}\n  ${SITE}${p.h}`}).join('\n');
  $('#co').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Hi Jharokha Dreams, I'd like to place an order:\n${lines}\nTotal: ${inr(tot)}\n\nName:\nDelivery address:\nPIN code:`)}`;
+ const tp=$('#toPay');if(tp)tp.onclick=()=>{view='form';renderCart()};
+ if(view==='form')formView(tot);
+}
+/* checkout */
+const F=[['coName','Full name','text','name'],['coPhone','Mobile number','tel','tel'],['coEmail','Email','email','email'],['coAddr','Delivery address','textarea','street-address'],['coCity','City','text','address-level2'],['coPin','PIN code','text','postal-code']];
+function formView(tot){
+ let c={};try{c=JSON.parse(localStorage.getItem('jd-cust')||'{}')}catch(e){}
+ $('#cartBody').innerHTML=`<button class="rm" id="coBack">← Back to cart</button><h3 style="margin:8px 0 14px">Delivery details</h3>
+  ${F.map(([id,l,ty,ac])=>`<label class="fl" for="${id}">${l}</label>${ty==='textarea'?`<textarea id="${id}" class="fi" rows="3" autocomplete="${ac}">${esc(c[id]||'')}</textarea>`:`<input id="${id}" class="fi" type="${ty}" autocomplete="${ac}" value="${esc(c[id]||'')}"${id==='coPin'?' inputmode="numeric" maxlength="6"':''}${id==='coPhone'?' inputmode="tel" maxlength="20"':''}>`}`).join('')}
+  <p class="muted" style="font-size:13px;margin-top:14px">Each painting is made to order. You can cancel within 24 hours; after that, returns are only accepted for damage in delivery.</p>`;
+ $('#cartFoot').innerHTML=`<div class="sum"><span>Total</span><b class="price">${inr(tot)}</b></div><div id="coErr" role="alert" style="color:#b3261e;font-size:14px;min-height:1.2em;margin-bottom:8px"></div>
+  <button class="btn block" id="payBtn">Pay ${inr(tot)} securely</button><p class="muted" style="font-size:13px;margin:10px 0 0;text-align:center">Secure payment by Razorpay: UPI, cards, netbanking and wallets.</p>`;
+ $('#coBack').onclick=()=>{view='cart';renderCart()};
+ $('#payBtn').onclick=pay;
+ $('#cartBody').oninput=()=>{$('#coErr').textContent=''};
+}
+let rzpP=null;
+const loadRzp=()=>rzpP||(rzpP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=()=>{rzpP=null;no(new Error('Could not load the payment window. Check your connection and try again.'))};document.head.appendChild(s)}));
+async function pay(){
+ const v={};F.forEach(([id])=>v[id]=$('#'+id).value.trim());
+ const err=m=>{$('#coErr').textContent=m};
+ const ph=v.coPhone.replace(/\D/g,'').replace(/^(?:91|0)(?=\d{10}$)/,'');
+ if(!v.coName||!v.coAddr||!v.coCity)return err('Please fill in your name and full delivery address.');
+ if(!/^[6-9]\d{9}$/.test(ph))return err('Please enter a valid 10-digit mobile number.');
+ if(!/^\S+@\S+\.\S+$/.test(v.coEmail))return err('Please enter a valid email address.');
+ if(!/^\d{6}$/.test(v.coPin))return err('Please enter a valid 6-digit PIN code.');
+ v.coPhone=ph;try{localStorage.setItem('jd-cust',JSON.stringify(v))}catch(e){}
+ const b=$('#payBtn'),lbl=b.textContent,reset=()=>{b.disabled=false;b.textContent=lbl};
+ b.disabled=true;b.textContent='Opening secure payment…';err('');
+ try{
+  await loadRzp();
+  const cust={name:v.coName,phone:ph,email:v.coEmail,address:v.coAddr,city:v.coCity,pin:v.coPin};
+  const r=await fetch(API+'/create-order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:cart.map(i=>({h:i.h,v:i.v,q:i.q})),customer:cust})});
+  const o=await r.json().catch(()=>({}));
+  if(!r.ok||!o.id)throw new Error(o.error||'Could not start the payment. Please try again or order on WhatsApp.');
+  const items=cart.map(i=>({...i}));
+  const rz=new Razorpay({key:o.key,amount:o.amount,currency:'INR',order_id:o.id,name:'Jharokha Dreams',description:items.map(i=>PH[i.h].n).join(', ').slice(0,250),image:location.origin+'/icon-512.png',
+   prefill:{name:cust.name,email:cust.email,contact:'+91'+ph},theme:{color:'#2b1f19'},
+   modal:{ondismiss:reset},
+   handler:async res=>{
+    let ok=false;try{const q=await fetch(API+'/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(res)});ok=(await q.json()).ok===true}catch(e){}
+    done={pid:res.razorpay_payment_id,amt:o.amount/100,items,cust,ok};cart=[];save();view='done';renderCart();
+   }});
+  rz.on('payment.failed',e=>{err('Payment failed: '+(e.error&&e.error.description||'please try again.'));reset()});
+  rz.open();
+ }catch(e){err(e.message);reset()}
+}
+function doneView(){
+ const d=done;$('#cartN').textContent='';
+ const lines=d.items.map(i=>{const p=PH[i.h],v=p.v[i.v];return `• ${p.n} (${v[0]}) x${i.q}`}).join('\n');
+ $('#cartBody').innerHTML=`<div class="empty" style="text-align:left"><h3>${d.ok?'Thank you, your order is placed':'Payment received'}</h3>
+  <p>${d.ok?'':'We could not confirm it automatically, so please send us the payment ID below on WhatsApp. '}We will contact you on WhatsApp at +91 ${esc(d.cust.phone)} about your order.</p>
+  <dl class="dl"><dt>Payment ID</dt><dd style="overflow-wrap:anywhere">${esc(d.pid)}</dd><dt>Amount</dt><dd>${inr(d.amt)}</dd></dl>
+  <p class="muted" style="font-size:14px;margin-top:16px">You can cancel within 24 hours. Please record a video when you open your parcel.</p></div>`;
+ $('#cartFoot').innerHTML=`<a class="btn wa block" href="https://wa.me/${WA}?text=${encodeURIComponent(`Hi Jharokha Dreams, I have paid for my order.\nPayment ID: ${d.pid}\nAmount: ${inr(d.amt)}\n${lines}\nName: ${d.cust.name}`)}">Send order details on WhatsApp</a>
+  <button class="btn ghost block" id="coNew" style="margin-top:10px">Continue shopping</button>`;
+ $('#coNew').onclick=()=>{view='cart';done=null;renderCart();close()};
 }
 $('#cartBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.r!=null)cart.splice(+b.dataset.r,1);
@@ -709,7 +718,8 @@ function route(){
  window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-renderCart();route();
+fetch('products.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{P=d;PH=Object.fromEntries(P.map(p=>[p.h,p]));loadCart();renderCart();route()})
+ .catch(()=>{app.innerHTML='<section class="band"><div class="wrap"><h2>Sorry, the collection could not load</h2><p class="lead">Please refresh the page, or message us on WhatsApp at +91 95300 53551.</p></div></section>'});
 }
 </script>
 </body>
